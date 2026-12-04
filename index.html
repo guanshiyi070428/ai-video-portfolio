@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>郑博文 · AI 视频作品集</title>
+  <style>
+    :root {
+      --bg-page: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-pill: #fdf2e9;
+      --ink-strong: #1a1d21;
+      --ink-body: #2f353d;
+      --ink-muted: #5f6773;
+      --accent: #c85a17;
+      --accent-deep: #9e430c;
+      --accent-border: #edd0bc;
+      --line: #e4dfd6;
+      --line-strong: #cfc8bc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-body);
+      background-color: var(--bg-page);
+      padding: 0 20px 64px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* 顶部通栏 */
+    .hero {
+      padding: 40px 0 28px;
+      border-bottom: 1.5px solid var(--line-strong);
+      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-kicker {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 640px;
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink-strong);
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-deep);
+      background: var(--bg-pill);
+    }
+
+    .nav-btn.is-primary {
+      background: var(--bg-pill);
+      color: var(--accent-deep);
+      border-color: var(--accent-border);
+    }
+
+    /* 板块头部 */
+    .project-section {
+      margin-bottom: 48px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-bar {
+      width: 5px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.3;
+    }
+
+    .section-time {
+      font-size: 16px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .section-summary {
+      font-size: 16px;
+      color: var(--ink-body);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    /* 2×2 视频网格 */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(26, 29, 33, 0.05);
+    }
+
+    .video-wrap {
+      background: #141619;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .card-body {
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 12px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      color: var(--accent-deep);
+      border: 1px solid var(--accent-border);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .card-desc {
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* 单支宽幅卡片 */
+    .video-card.is-wide {
+      max-width: 100%;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        padding-top: 28px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-left">
+        <div class="hero-kicker">AI Video Portfolio</div>
+        <h1 class="hero-title">郑博文 · AI 视频作品集</h1>
+        <p class="hero-desc">收录临床落地科普视频与 AI 数字人影像作品，支持电脑与手机浏览器直接在线播放。</p>
+      </div>
+      <nav class="hero-nav" aria-label="作品目录导航">
+        <a class="nav-btn is-primary" href="#hemujia">和睦家肠镜科普系列（4 支）</a>
+        <a class="nav-btn" href="#ruhua">《如花数字人出道》MV</a>
+      </nav>
+    </header>
+
+    <!-- 板块一：北京和睦家医院消化科室 -->
+    <section class="project-section" id="hemujia">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-bar"></span>
+          <h2 class="section-title">北京和睦家医院消化科室 · 肠镜检查准备科普视频</h2>
+        </div>
+        <span class="section-time">2026.09 – 2026.11</span>
+      </div>
+      <p class="section-summary">依据科室医生与护士提供的肠镜检查专业文档，使用 Codex 搭配 HyperFrames 插件及本地配音模型全程制作，涵盖 Picolax 与舒畅清两套用药方案的中英双语版本，已通过科室审核并投入临床扫码宣教使用。</p>
+
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata" poster="posters/hemujia-picolax-zh.jpg">
+              <source src="videos/hemujia-picolax-zh.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">中文版 · Picolax 方案</span>
+            <h3 class="card-title">肠镜检查准备指导（匹克硫酸钠）</h3>
+            <p class="card-desc">面向中文患者讲解检查前饮食调整、分次服药时间节点与注意事项。</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata" poster="posters/hemujia-picolax-en.jpg">
+              <source src="videos/hemujia-picolax-en.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">English · Picolax Regimen</span>
+            <h3 class="card-title">Colonoscopy Preparation Guide (Picolax)</h3>
+            <p class="card-desc">面向外籍患者提供英文语音与字幕对照的清肠准备流程指导。</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata" poster="posters/hemujia-shuchangqing-zh.jpg">
+              <source src="videos/hemujia-shuchangqing-zh.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">中文版 · 舒畅清方案</span>
+            <h3 class="card-title">肠镜检查准备指导（舒畅清）</h3>
+            <p class="card-desc">针对舒畅清清肠用药方案梳理饮食禁忌、饮水量与检查前准备工作。</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-wrap">
+            <video controls playsinline preload="metadata" poster="posters/hemujia-shuchangqing-en.jpg">
+              <source src="videos/hemujia-shuchangqing-en.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="card-body">
+            <span class="card-tag">English · Shuchangqing Regimen</span>
+            <h3 class="card-title">Colonoscopy Preparation Guide (Shuchangqing)</h3>
+            <p class="card-desc">舒畅清清肠方案配套英文科普版本，适配国际医疗患者扫码观看。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 板块二：如花数字人出道 MV -->
+    <section class="project-section" id="ruhua">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="section-bar"></span>
+          <h2 class="section-title">AI 视频 MV《如花数字人出道》</h2>
+        </div>
+        <span class="section-time">2026.07 – 2026.08</span>
+      </div>
+      <p class="section-summary">独立主导如花数字人首支 AI 影像作品从创意构思、脚本分镜、AI 制作到最终成片交付的全流程，并于「她境如花」群星演唱会现场大屏播映。</p>
+
+      <article class="video-card is-wide">
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="posters/ruhua-debut-mv.jpg">
+            <source src="videos/ruhua-debut-mv.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">AI 数字人影像 · 演唱会大屏播映作品</span>
+          <h3 class="card-title">《如花数字人出道》完整版 AI MV</h3>
+          <p class="card-desc">综合运用 Codex 等 AI 工具与剪映完成全流程制作，在演唱会现场实现 95% 上座率与 1 万+ 人次观看。</p>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>
